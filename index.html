@@ -1,106 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Master the Market – Beginner's Guide</title>
-  <meta name="description" content="100% free stock market education. Learn chart reading, technical analysis, and risk management. No buy/sell tips. For learning purpose only.">
-  <link rel="canonical" href="https://example.com/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOCK BURNER - India's No.1 Stock Market Channel</title>
+    
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Base Typography and Background */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
 
-  <!-- Performance -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
+        /* Pulsing Animation for Live Online Dot */
+        @keyframes pulse-dot {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
 
-  <!-- Favicons (optional) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+        .live-dot {
+            position: relative;
+            background-color: #10b981;
+            animation: pulse-dot 1.8s infinite;
+        }
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Master the Market – Beginner's Guide">
-  <meta property="og:description" content="Learn charts & risk management. No buy/sell tips. 100% educational.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop">
+        .live-dot::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 9999px;
+            border: 1.5px solid #10b981;
+            animation: radar-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
 
-  <!-- Minimal CSS (inline for speed) -->
-  <style>
-    :root{
-      --bg1:#0c0c1d;
-      --bg2:#1a1a2b;
-      --brand: #00f0ff;
-      --brand-2:#00f0ff;
-      --text:#ffffff;
-      --muted:#b5b5c3;
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
-      background:
-        linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.45)),
-        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop') no-repeat center/cover fixed;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      min-height:100vh;
-    }
-    .container{
-      max-width:520px; margin:0 auto; padding:24px 18px; text-align:center; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-      backdrop-filter: saturate(130%);
-    }
-    .badge{display:inline-block; font-size:.78rem; padding:6px 10px; border:1px solid #2a2a3a; border-radius:999px; color:#d6eaff; background:rgba(0,240,255,.08); margin-bottom:14px}
-    h1{font-size:1.9rem; line-height:1.2; margin:6px 0 10px; background:linear-gradient(90deg,var(--brand-2),var(--brand)); -webkit-background-clip:text; background-clip:text; color:transparent;}
-    .sub{font-size:1rem; color:var(--muted); margin:0 auto 16px; max-width:36ch}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(0,255,153,.07); border:1px dashed rgba(0,255,153,.35); color:#d8ffe9; font-size:.9rem; margin:6px 0 18px;
-    }
-    ul.bullets{list-style:none; padding:0; margin:0 0 18px}
-    ul.bullets li{margin:8px 0; color:#e9eef9}
-    .cta{
-      display:inline-block; text-decoration:none; background:var(--brand); color:#041b14; padding:14px 18px; font-weight:700; border-radius:12px; box-shadow:0 0 0 0 rgba(0,255,153,.6); transform:translateZ(0);
-      transition:transform .15s ease;
-      animation:pulse 1.6s infinite;
-    }
-    .cta:active{transform:scale(.98)}
-    @keyframes pulse{
-      0%{box-shadow:0 0 0 0 rgba(0,255,153,.55)}
-      70%{box-shadow:0 0 0 20px rgba(0,255,153,0)}
-      100%{box-shadow:0 0 0 0 rgba(0,255,153,0)}
-    }
-    .fineprint{font-size:.86rem; color:var(--muted); margin:18px auto 0; max-width:44ch}
-    .disclaimer{font-size:.78rem; color:#9aa4b2; margin:18px auto 0; max-width:50ch}
-    .safe{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:#a1ffd6; font-size:.9rem}
-    .shield{width:18px; height:18px; display:inline-block; border-radius:4px; background:linear-gradient(135deg,#0df,#0f9)}
-    footer{opacity:.8; margin-top:22px; font-size:.78rem; color:#9aa4b2}
-  </style>
+        @keyframes radar-ring {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(2.4);
+                opacity: 0;
+            }
+        }
+
+        /* Primary CTA Button Exact Gradient, Glow Pulse, Shimmer & Smooth Interactions */
+        @keyframes cta-glow {
+            0%, 100% {
+                box-shadow: 0 8px 20px -4px rgba(5, 100, 232, 0.45), 0 4px 8px -2px rgba(0, 82, 204, 0.25);
+            }
+            50% {
+                box-shadow: 0 10px 28px -2px rgba(5, 100, 232, 0.65), 0 6px 14px -2px rgba(37, 99, 235, 0.35);
+            }
+        }
+
+        @keyframes shimmer-sweep {
+            0% {
+                transform: translateX(-150%) skewX(-22deg);
+            }
+            30%, 100% {
+                transform: translateX(250%) skewX(-22deg);
+            }
+        }
+
+        .telegram-cta-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0564e8 0%, #0052cc 100%);
+            box-shadow: 0 8px 20px -4px rgba(5, 100, 232, 0.45), 0 4px 8px -2px rgba(0, 82, 204, 0.25);
+            animation: cta-glow 2.8s ease-in-out infinite;
+            transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        box-shadow 0.2s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        filter 0.2s ease;
+        }
+
+        .telegram-cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.32) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: shimmer-sweep 3.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .telegram-cta-btn:hover {
+            transform: translateY(-2.5px);
+            box-shadow: 0 14px 28px -4px rgba(5, 100, 232, 0.6), 0 8px 14px -2px rgba(0, 82, 204, 0.32);
+            filter: brightness(1.05);
+        }
+
+        .telegram-cta-btn:active {
+            transform: translateY(0px) scale(0.985);
+            box-shadow: 0 4px 12px -2px rgba(5, 100, 232, 0.4);
+        }
+
+        /* Subtle Arrow Shift on Button Hover */
+        .telegram-cta-btn .btn-arrow {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .telegram-cta-btn:hover .btn-arrow {
+            transform: translateX(5px);
+        }
+
+        /* Profile Image Double Ring Border with Subtle Float & Glow */
+        @keyframes profile-float {
+            0%, 100% {
+                transform: translateY(0px);
+                box-shadow: 0 4px 14px rgba(37, 99, 235, 0.16), 0 0 0 0 rgba(37, 99, 235, 0.22);
+            }
+            50% {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 22px rgba(37, 99, 235, 0.26), 0 0 0 6px rgba(37, 99, 235, 0);
+            }
+        }
+
+        .profile-ring {
+            border: 2.5px solid #2563eb;
+            padding: 3px;
+            background-color: #ffffff;
+            animation: profile-float 3.8s ease-in-out infinite;
+        }
+
+        /* Flame Icon Gentle Bounce/Pulse */
+        @keyframes flame-pulse {
+            0%, 100% {
+                transform: scale(1) translateY(0);
+            }
+            50% {
+                transform: scale(1.18) translateY(-2px);
+            }
+        }
+
+        .flame-icon {
+            display: inline-block;
+            animation: flame-pulse 1.5s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        /* Soft Card Elevation & Hover Lift / Border Glow */
+        .stat-card,
+        .feature-card {
+            background-color: #ffffff;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            transition: transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        box-shadow 0.22s ease,
+                        border-color 0.22s ease;
+        }
+
+        .stat-card:hover,
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: #bfdbfe;
+            box-shadow: 0 10px 20px -6px rgba(37, 99, 235, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Staggered Soft Fade-In-Up Entrance Animation */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.06s; }
+        .delay-2 { animation-delay: 0.14s; }
+        .delay-3 { animation-delay: 0.22s; }
+        .delay-4 { animation-delay: 0.30s; }
+        .delay-5 { animation-delay: 0.38s; }
+        .delay-6 { animation-delay: 0.46s; }
+        .delay-7 { animation-delay: 0.54s; }
+        .delay-8 { animation-delay: 0.62s; }
+        .delay-9 { animation-delay: 0.70s; }
+    </style>
 </head>
-<body>
-  <main class="container">
-    <span class="badge">100% Educational • Policy Safe</span>
-    <h1>Master the Market – Beginner's Guide</h1>
-    <p class="sub">Master the basics with beginner-friendly lessons</p>
+<body class="min-h-screen flex flex-col justify-between">
 
-    <div class="pill">🚫 No Buy/Sell Tips • ✅ For Learning Purpose Only</div>
+    <!-- Main Centered Mobile-First Container -->
+    <main class="w-full max-w-[460px] mx-auto px-4 pt-6 pb-8 flex flex-col items-center text-center">
 
-    <ul class="bullets" aria-label="What you'll learn">
-      <li>• Chart basics & risk rules (no return promises)</li>
-      <li>• How to read trends without speculation</li>
-      <li>• Market discipline & common mistakes</li>
-    </ul>
+        <!-- 1. Top Live Pill Badge -->
+        <div class="animate-fade-in-up delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] mb-5">
+            <span class="w-2.5 h-2.5 rounded-full live-dot inline-block"></span>
+            <span class="text-[13px] font-bold text-[#059669] tracking-tight"><span id="online-count">5,947</span> Traders Online</span>
+        </div>
 
-    <!-- CTA goes to a page-specific bridge -->
-    <a class="cta" href="bridge-lp77.html" rel="nofollow">Start Learning</a>
+        <!-- 2. Circular Profile Image -->
+        <!-- ================================================================== -->
+        <!-- TO USE YOUR OWN PHOTO, REPLACE THE `src` BELOW WITH YOUR IMAGE URL -->
+        <!-- Example: src="https://your-image-url.com/photo.jpg"                -->
+        <!-- ================================================================== -->
+        <div class="animate-fade-in-up delay-2 w-[110px] h-[110px] rounded-full profile-ring mb-4 overflow-hidden flex-shrink-0">
+            <img 
+                src="stock burner.jpg" 
+                alt="Stock Burner Profile"
+                class="w-full h-full object-cover rounded-full"
+                onerror="this.onerror=null; this.src='https://placehold.co/110x110/2563eb/ffffff?text=SB';"
+            />
+        </div>
 
-    <div class="safe"><span class="shield" aria-hidden="true"></span> Ad Policy Friendly Content</div>
+        <!-- 3. Channel Title -->
+        <h1 class="animate-fade-in-up delay-2 text-[24px] font-extrabold text-[#0f172a] uppercase tracking-tight leading-tight mb-1.5">
+            STOCK BURNER
+        </h1>
 
-    <p class="fineprint">We focus on concepts & frameworks suitable for beginners.</p>
-    <p class="disclaimer"><em>This website is for educational purposes only. We do not provide investment, trading, or financial advice.</em></p>
+        <!-- 4. Subtitle -->
+        <p class="animate-fade-in-up delay-3 text-[14.5px] font-bold text-[#2563eb] flex items-center justify-center gap-1.5 mb-2">
+            <span aria-hidden="true">🏆</span>
+            <span>India's No.1 Stock Market Channel</span>
+        </p>
 
-    <footer>© <span id="y"></span> Market Basics Learning Hub</footer>
-  </main>
+        <!-- 5. Star Rating -->
+        <div class="animate-fade-in-up delay-3 flex flex-col items-center mb-6">
+            <div class="text-[16px] leading-none tracking-[2px] mb-1" aria-label="5 out of 5 stars">
+                ⭐⭐⭐⭐⭐
+            </div>
+            <p class="text-[12.5px] font-medium text-[#64748b]">
+                4.9/5 (2,340 Reviews)
+            </p>
+        </div>
 
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
+        <!-- 6. First CTA Button -->
+        <!-- Telegram Link Added -->
+        <a 
+            href="https://t.me/+jTtRRonEOLw5MDY1" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="animate-fade-in-up delay-4 telegram-cta-btn w-full rounded-[12px] py-4 px-5 flex items-center justify-center text-white font-bold text-[16px] tracking-wide mb-5 no-underline"
+        >
+            <span>Join Free Telegram Channel</span>
+            <span class="btn-arrow ml-2 text-[18px] leading-none">→</span>
+        </a>
+
+        <!-- 7. 3-Column Stats Row -->
+        <div class="animate-fade-in-up delay-5 w-full grid grid-cols-3 gap-3 mb-7">
+            <!-- Card 1 -->
+            <div class="stat-card rounded-[12px] py-3.5 px-2 flex flex-col items-center justify-center">
+                <span class="text-[20px] font-extrabold text-[#0f172a] leading-tight">50K+</span>
+                <span class="text-[12px] font-medium text-[#64748b] mt-0.5">Members</span>
+            </div>
+            <!-- Card 2 -->
+            <div class="stat-card rounded-[12px] py-3.5 px-2 flex flex-col items-center justify-center">
+                <span class="text-[20px] font-extrabold text-[#0f172a] leading-tight">5+</span>
+                <span class="text-[12px] font-medium text-[#64748b] mt-0.5">Years</span>
+            </div>
+            <!-- Card 3 -->
+            <div class="stat-card rounded-[12px] py-3.5 px-2 flex flex-col items-center justify-center">
+                <span class="text-[20px] font-extrabold text-[#0f172a] leading-tight">95%</span>
+                <span class="text-[12px] font-medium text-[#64748b] mt-0.5">Accuracy</span>
+            </div>
+        </div>
+
+        <!-- 8. Headline Section -->
+        <div class="animate-fade-in-up delay-6 w-full mb-5">
+            <h2 class="text-[21px] font-extrabold text-[#0f172a] leading-snug mb-1">
+                Get <span class="text-[#2563eb]">FREE</span> Daily Calls
+            </h2>
+            <p class="text-[14.5px] font-bold text-[#1e293b] mb-1.5">
+                for NIFTY, BANKNIFTY &amp; SENSEX
+            </p>
+            <p class="text-[12.5px] font-medium text-[#64748b]">
+                Join thousands of traders getting daily market analysis
+            </p>
+        </div>
+
+        <!-- 9. Urgency Banner -->
+        <div class="animate-fade-in-up delay-6 w-full rounded-[10px] bg-[#fffbeb] border border-[#fde68a] py-3 px-4 flex items-center justify-center gap-1.5 mb-5">
+            <span aria-hidden="true" class="flame-icon text-[15px]">🔥</span>
+            <span class="text-[13.5px] font-bold text-[#92400e]">Limited FREE Access Available</span>
+        </div>
+
+        <!-- 10. 3 Feature List Cards -->
+        <div class="animate-fade-in-up delay-7 w-full flex flex-col gap-3 mb-7">
+            <!-- Feature 1 -->
+            <div class="feature-card w-full rounded-[12px] py-3.5 px-4 flex items-center gap-3.5 text-left">
+                <span class="text-[18px] leading-none flex-shrink-0" aria-hidden="true">📊</span>
+                <span class="text-[14.5px] font-bold text-[#1e293b]">Daily Nifty &amp; BankNifty Levels</span>
+            </div>
+            <!-- Feature 2 -->
+            <div class="feature-card w-full rounded-[12px] py-3.5 px-4 flex items-center gap-3.5 text-left">
+                <span class="text-[18px] leading-none flex-shrink-0" aria-hidden="true">🎓</span>
+                <span class="text-[14.5px] font-bold text-[#1e293b]">Educational Market Analysis</span>
+            </div>
+            <!-- Feature 3 -->
+            <div class="feature-card w-full rounded-[12px] py-3.5 px-4 flex items-center gap-3.5 text-left">
+                <span class="text-[18px] leading-none flex-shrink-0" aria-hidden="true">👥</span>
+                <span class="text-[14.5px] font-bold text-[#1e293b]">50,000+ Subscribers Community</span>
+            </div>
+        </div>
+
+        <!-- 11. Second CTA Button -->
+        <!-- Telegram Link Added -->
+        <a 
+            href="https://t.me/+jTtRRonEOLw5MDY1" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="animate-fade-in-up delay-8 telegram-cta-btn w-full rounded-[12px] py-4 px-5 flex items-center justify-center text-white font-bold text-[16px] tracking-wide mb-4 no-underline"
+        >
+            <span>Join Free Telegram Channel</span>
+            <span class="btn-arrow ml-2 text-[18px] leading-none">→</span>
+        </a>
+
+        <!-- 12. Disclaimer Text -->
+        <p class="animate-fade-in-up delay-9 text-[11.5px] leading-relaxed text-[#6b7280] max-w-[380px] mx-auto px-2">
+            <strong class="font-bold text-[#374151]">Disclaimer:</strong> This channel is for educational purposes only. Trading involves market risk.
+        </p>
+
+    </main>
+
+    <!-- 13. Footer -->
+    <footer class="animate-fade-in-up delay-9 w-full border-t border-[#e5e7eb] bg-white py-5 px-4">
+        <div class="max-w-[460px] mx-auto flex flex-col items-center text-center gap-2">
+            <!-- Links Row -->
+            <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[12px] font-bold text-[#374151]">
+                <a href="#about" class="hover:text-[#2563eb] transition-colors">About Us</a>
+                <span class="text-[#cbd5e1] text-[10px]" aria-hidden="true">•</span>
+                <a href="#terms" class="hover:text-[#2563eb] transition-colors">Terms</a>
+                <span class="text-[#cbd5e1] text-[10px]" aria-hidden="true">•</span>
+                <a href="#disclaimer" class="hover:text-[#2563eb] transition-colors">Disclaimer</a>
+                <span class="text-[#cbd5e1] text-[10px]" aria-hidden="true">•</span>
+                <a href="#contact" class="hover:text-[#2563eb] transition-colors">Contact Us</a>
+            </div>
+            <!-- Copyright Text -->
+            <p class="text-[11.5px] font-normal text-[#94a3b8]">
+                © 2026 Gautam Jha Channel. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Smooth Count-Up & Gentle Live Fluctuation for Traders Online -->
+    <script>
+        (function () {
+            const countEl = document.getElementById('online-count');
+            if (!countEl) return;
+
+            const targetCount = 5947;
+            const startCount = 5400;
+            const duration = 1200;
+            let startTime = null;
+
+            function formatNumber(num) {
+                return num.toLocaleString('en-US');
+            }
+
+            function animateCountUp(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(startCount + (targetCount - startCount) * eased);
+                countEl.textContent = formatNumber(current);
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateCountUp);
+                } else {
+                    startLiveFluctuation();
+                }
+            }
+
+            function startLiveFluctuation() {
+                let current = targetCount;
+                setInterval(() => {
+                    const delta = Math.floor(Math.random() * 11) - 5; // -5 to +5
+                    current = Math.max(5880, Math.min(6050, current + delta));
+                    countEl.textContent = formatNumber(current);
+                }, 3200);
+            }
+
+            requestAnimationFrame(animateCountUp);
+        })();
+    </script>
+
 </body>
 </html>
